@@ -1,0 +1,82 @@
+export type Category = 'TRIAL' | 'CHALICE' | 'SHIELD' | 'ARTIFACT' | 'COSMOS';
+export type Vibe = 'CHILL' | 'PARTY' | 'OUTDOOR';
+export type Intensity = 'LIGHT' | 'FUN' | 'WILD';
+
+export type Scene = 'stars' | 'mountains' | 'sea' | 'forest' | 'desert' | 'city' | 'clouds';
+
+export type Motif =
+  | 'compass' | 'map' | 'moon' | 'sun' | 'star' | 'chalice' | 'mug' | 'shield'
+  | 'mirror' | 'hourglass' | 'scepter' | 'wing' | 'dice' | 'camera' | 'mask'
+  | 'mountain' | 'wave' | 'campfire' | 'key' | 'eye' | 'crown' | 'feather'
+  | 'lantern' | 'bus' | 'balloon' | 'music' | 'scroll' | 'heart' | 'plane'
+  | 'suitcase' | 'bell' | 'tent';
+
+/** In-app helpers a card can trigger when it is revealed. */
+export type CardEffect =
+  | { kind: 'timer'; seconds: number }
+  | { kind: 'bond'; rounds: number }
+  | { kind: 'rule'; rounds: number; rule: string }
+  | { kind: 'cup' }
+  | { kind: 'reverse' }
+  | { kind: 'coin' }
+  | { kind: 'roulette' };
+
+/** Behaviour of equippable (keep-in-inventory) cards when activated. */
+export type ItemPower = 'aegis' | 'mirror' | 'talisman' | 'hourglass' | 'scepter' | 'hermes' | 'dice' | 'compass';
+
+export interface CardDef {
+  id: string;
+  name: string;
+  en: string;
+  category: Category;
+  vibes: Vibe[];
+  motif: Motif;
+  scene: Scene;
+  /** Rule text. `**bold**` marks keywords, `{n}` is a sip count scaled by intensity, `{cạn}` a big drink. */
+  text: string;
+  flavor: string;
+  /** Sips taken when a Trial is refused / failed. */
+  penalty?: number;
+  effect?: CardEffect;
+  power?: ItemPower;
+  copies?: number;
+}
+
+export interface InvItem {
+  uid: string;
+  cardId: string;
+}
+
+export interface PlayerStats {
+  drawn: number;
+  done: number;
+  refused: number;
+  sips: number;
+  itemsUsed: number;
+}
+
+export interface Player {
+  id: string;
+  name: string;
+  hue: number;
+  inventory: InvItem[];
+  stats: PlayerStats;
+}
+
+export interface ActiveEffect {
+  id: string;
+  kind: 'bond' | 'rule';
+  title: string;
+  text: string;
+  /** Effect expires once the global turn counter reaches this value. */
+  untilTurn: number;
+  playerIds: string[];
+}
+
+export interface DrawnCard {
+  instance: string;
+  cardId: string;
+  /** Set when this draw filled the Shared Cup to the brim. */
+  cupOverflow?: boolean;
+  cupLevel?: number;
+}

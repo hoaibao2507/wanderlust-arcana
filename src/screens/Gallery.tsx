@@ -1,0 +1,43 @@
+﻿import { useState } from 'react';
+import { CardFront } from '../components/cards/CardFaces';
+import { ALL_CARDS, CATEGORY_INFO } from '../data/cards';
+import { useGame } from '../game/store';
+import type { Category } from '../game/types';
+
+const TABS: (Category | 'ALL')[] = ['ALL', 'TRIAL', 'CHALICE', 'COSMOS', 'SHIELD', 'ARTIFACT'];
+
+/** Browse every card in the deck. */
+export function Gallery() {
+  const goTo = useGame((s) => s.goTo);
+  const intensity = useGame((s) => s.intensity);
+  const [tab, setTab] = useState<Category | 'ALL'>('ALL');
+  const cards = tab === 'ALL' ? ALL_CARDS : ALL_CARDS.filter((c) => c.category === tab);
+
+  return (
+    <div className="screen gallery">
+      <header className="setup-head">
+        <button className="icon-btn" onClick={() => goTo('landing')} aria-label="Quay lại">
+          ‹
+        </button>
+        <div>
+          <p className="eyebrow">Grimoire</p>
+          <h2 className="h2">Thư viện bộ bài</h2>
+        </div>
+      </header>
+      <div className="gallery-tabs">
+        {TABS.map((t) => (
+          <button key={t} className={`chip ${tab === t ? 'on' : ''}`} style={{ ['--hue' as string]: 45 }} onClick={() => setTab(t)}>
+            {t === 'ALL' ? `Tất cả · ${ALL_CARDS.length}` : `${CATEGORY_INFO[t].label} · ${ALL_CARDS.filter((c) => c.category === t).length}`}
+          </button>
+        ))}
+      </div>
+      <div className="gallery-grid">
+        {cards.map((c) => (
+          <div key={c.id} className="gallery-card">
+            <CardFront card={c} intensity={intensity} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
