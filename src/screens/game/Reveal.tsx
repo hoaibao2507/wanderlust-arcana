@@ -7,7 +7,7 @@ import { toast } from '../../components/ui/Toasts';
 import { CoinFlip, PlayerPicker, Roulette, Timer } from '../../components/ui/Widgets';
 import { CARD_MAP, CATEGORY_INFO, isEquippable } from '../../data/cards';
 import { currentPlayer, useGame, type Outcome } from '../../game/store';
-import { scaleSips } from '../../game/text';
+import { cupsText } from '../../game/text';
 import type { DrawnCard } from '../../game/types';
 
 interface Props {
@@ -93,7 +93,7 @@ export function Reveal({ drawn, fromRect, getInventoryRect, onOpenInventory }: P
     resolve(outcome);
   };
 
-  const penalty = scaleSips(card.penalty ?? 2, intensity);
+  const penalty = cupsText(card.penalty ?? 1, intensity);
   const others = players.filter((p) => p.id !== me.id);
 
   return (
@@ -139,7 +139,7 @@ export function Reveal({ drawn, fromRect, getInventoryRect, onOpenInventory }: P
                 {card.category === 'TRIAL' && (
                   <>
                     <button className="btn btn-ghost" onClick={() => finish('refused')}>
-                      Chịu phạt · {penalty} ngụm
+                      Chịu phạt · {penalty}
                     </button>
                     <button className="btn btn-primary" onClick={() => finish('done')}>
                       Hoàn thành ✓
@@ -154,10 +154,10 @@ export function Reveal({ drawn, fromRect, getInventoryRect, onOpenInventory }: P
                 {card.category === 'COSMOS' && (
                   <>
                     <button className="btn btn-ghost" onClick={onOpenInventory}>
-                      Dùng Bùa?
+                      Hủy kèo?
                     </button>
                     <button className="btn btn-primary" onClick={() => finish('ok')}>
-                      Kết thúc sự kiện
+                      Chơi xong — Tiếp tục
                     </button>
                   </>
                 )}

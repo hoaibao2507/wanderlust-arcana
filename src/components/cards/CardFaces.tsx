@@ -46,7 +46,6 @@ export const CardFront = memo(function CardFront({ card, intensity }: { card: Ca
 
       <div className="cf-banner">
         <h3 className="cf-title">{card.name}</h3>
-        <div className="cf-subtitle">{card.en}</div>
       </div>
 
       <div className={`cf-lore ${density}`}>
@@ -57,9 +56,9 @@ export const CardFront = memo(function CardFront({ card, intensity }: { card: Ca
       </div>
 
       <footer className="cf-footer">
+        <span className="dot">✦</span>
         <span>{info.label}</span>
         <span className="dot">✦</span>
-        <span>{info.en}</span>
       </footer>
       <div className="foil foil-front" />
     </div>

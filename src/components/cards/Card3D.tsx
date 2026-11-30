@@ -13,7 +13,7 @@ interface Props {
   onFlipDone?: () => void;
 }
 
-/** A tarot card that flips on the Y axis with real 3D perspective and tilts with pointer / gyroscope. */
+/** A playing card that flips on the Y axis with real 3D perspective and tilts with pointer / gyroscope. */
 export function Card3D({ card, intensity, flipped, onReveal, onFlipDone }: Props) {
   const rotateY = useMotionValue(flipped ? 180 : 0);
   const revealed = useRef(flipped);

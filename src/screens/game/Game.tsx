@@ -123,7 +123,7 @@ export function Game() {
                 </motion.div>
               ))}
             </AnimatePresence>
-            {me.inventory.length === 0 && <span className="inventory-empty">Trống — rút được lá ngọc lục bảo sẽ cất ở đây</span>}
+            {me.inventory.length === 0 && <span className="inventory-empty">Trống — rút được lá Miễn Phạt / Đặc Quyền sẽ cất ở đây</span>}
           </div>
           <button className="inventory-all" onClick={() => setSheet('inventory')} aria-label="Túi đồ cả bàn">
             ⋯
@@ -141,7 +141,7 @@ export function Game() {
                   <i key={n} className={n <= cup ? 'on' : ''} />
                 ))}
               </span>
-              <span className="effect-text">Lá Chén thứ 4 phải uống cạn</span>
+              <span className="effect-text">Lá Ly Phạt thứ 4 phải uống cạn</span>
             </div>
           )}
           {effects.map((e) => (

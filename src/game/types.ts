@@ -27,15 +27,14 @@ export type ItemPower = 'aegis' | 'mirror' | 'talisman' | 'hourglass' | 'scepter
 export interface CardDef {
   id: string;
   name: string;
-  en: string;
   category: Category;
   vibes: Vibe[];
   motif: Motif;
   scene: Scene;
-  /** Rule text. `**bold**` marks keywords, `{n}` is a sip count scaled by intensity, `{cạn}` a big drink. */
+  /** Rule text. `**bold**` marks keywords, `{n}` is a number of cups (ly) scaled by intensity. */
   text: string;
   flavor: string;
-  /** Sips taken when a Trial is refused / failed. */
+  /** Cups (ly) drunk when a Trial is refused, before intensity scaling. Defaults to 1. */
   penalty?: number;
   effect?: CardEffect;
   power?: ItemPower;
@@ -51,6 +50,7 @@ export interface PlayerStats {
   drawn: number;
   done: number;
   refused: number;
+  /** Penalty cups drunk (kept as `sips` so existing saves still load). */
   sips: number;
   itemsUsed: number;
 }

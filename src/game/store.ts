@@ -1,7 +1,7 @@
 ﻿import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { ALL_CARDS, CARD_MAP } from '../data/cards';
-import { scaleSips } from './text';
+import { cupsText, scaleCups } from './text';
 import type { ActiveEffect, DrawnCard, Intensity, InvItem, Player, Vibe } from './types';
 
 export type Phase = 'landing' | 'setup' | 'game' | 'end' | 'gallery';
@@ -184,7 +184,7 @@ export const useGame = create<GameStore>()(
           if (outcome === 'done') {
             patchPlayer(current.id, (p) => ({ ...p, stats: { ...p.stats, done: p.stats.done + 1 } }));
           } else if (outcome === 'refused') {
-            const sips = scaleSips(card.penalty ?? 2, s.intensity);
+            const sips = scaleCups(card.penalty ?? 1, s.intensity);
             patchPlayer(current.id, (p) => ({
               ...p,
               stats: { ...p.stats, refused: p.stats.refused + 1, sips: p.stats.sips + sips },
@@ -207,7 +207,7 @@ export const useGame = create<GameStore>()(
               {
                 id: uid(),
                 kind: 'bond',
-                title: 'Lời Thề Lữ Khách',
+                title: 'Cặp Bài Trùng',
                 text: `${me.name} ⟷ ${partner.name}: một người uống, người kia uống cùng.`,
                 // +1 so the effect survives the turn on which it is created.
                 untilTurn: s.turnCount + 1 + rounds * s.players.length,
@@ -251,39 +251,39 @@ export const useGame = create<GameStore>()(
 
           switch (card.power) {
             case 'aegis':
-              return `${owner.name} giương Khiên Ánh Trăng — miễn nhiễm 1 hình phạt!`;
+              return `${owner.name} rút Kim Bài Miễn Uống — thoát 1 lần phạt!`;
             case 'mirror':
-              return `${owner.name} bật Tấm Gương Phản Chiếu — hiệu ứng dội ngược về kẻ chỉ định!`;
+              return `${owner.name} dùng Gậy Ông Đập Lưng Ông — trả ngược về người vừa chỉ định!`;
             case 'dice':
-              return `${owner.name} tung Xúc Xắc Định Mệnh — số ngụm vừa phạt được nhân đôi!`;
+              return `${owner.name} dùng Gấp Đôi Niềm Vui — số ly vừa phạt được nhân đôi!`;
             case 'talisman': {
               const drawnCard = s.drawn ? CARD_MAP[s.drawn.cardId] : null;
               if (drawnCard?.category === 'COSMOS') {
                 get().resolve('nullified');
-                return `${owner.name} dán Lá Bùa Bình An — sự kiện “${drawnCard.name}” đã bị hóa giải!`;
+                return `${owner.name} tung Thẻ Hủy Kèo — “${drawnCard.name}” đã bị hủy!`;
               }
-              return `${owner.name} dán Lá Bùa Bình An — sự kiện toàn bàn bị hóa giải!`;
+              return `${owner.name} tung Thẻ Hủy Kèo — lá Cả Bàn đã bị hủy!`;
             }
             case 'hourglass': {
               // Reversing makes the previous player the next one to draw — that is their "extra" card.
               const prev = s.players[mod(s.currentIndex - s.direction, s.players.length)];
               set((st) => ({ direction: (-st.direction) as 1 | -1 }));
-              return `Thời gian chảy ngược! Chiều chơi đã đảo — ${prev.name} phải rút thêm một lá.`;
+              return `${owner.name} quay xe! Chiều chơi đã đảo — ${prev.name} phải rút thêm một lá.`;
             }
             case 'compass': {
               const target = s.players.find((p) => p.id === opts.targetId);
               if (!target) return '';
               if (s.drawn) set({ forcedNext: target.id });
               else set({ currentIndex: s.players.indexOf(target) });
-              return `La Bàn Chỉ Lối quay về phía ${target.name} — người rút lá tiếp theo!`;
+              return `${owner.name} chỉ mặt điểm tên ${target.name} — người rút lá tiếp theo!`;
             }
             case 'hermes': {
               const target = get().players.find((p) => p.id === opts.targetId);
-              if (!target || target.inventory.length === 0) return `${owner.name} phóng Đôi Hài Hermes… nhưng chẳng cướp được gì.`;
+              if (!target || target.inventory.length === 0) return `${owner.name} định móc túi… nhưng chẳng lấy được gì.`;
               const stolen = target.inventory[Math.floor(Math.random() * target.inventory.length)];
               patchPlayer(target.id, (p) => ({ ...p, inventory: p.inventory.filter((i) => i.uid !== stolen.uid) }));
               patchPlayer(ownerId, (p) => ({ ...p, inventory: [...p.inventory, stolen] }));
-              return `${owner.name} cướp “${CARD_MAP[stolen.cardId].name}” từ túi của ${target.name}!`;
+              return `${owner.name} móc “${CARD_MAP[stolen.cardId].name}” từ túi của ${target.name}!`;
             }
             case 'scepter': {
               const rule = (opts.ruleText ?? '').trim() || 'Cấm nói chữ “Không”';
@@ -294,13 +294,13 @@ export const useGame = create<GameStore>()(
                     id: uid(),
                     kind: 'rule',
                     title: `Luật Cấm của ${owner.name}`,
-                    text: `${rule} — vi phạm uống ${scaleSips(1, st.intensity)} ngụm.`,
+                    text: `${rule} — vi phạm uống ${cupsText(1, st.intensity)}.`,
                     untilTurn: st.turnCount + 1 + 2 * st.players.length,
                     playerIds: [owner.id],
                   },
                 ],
               }));
-              return `${owner.name} giơ cao Quyền Trượng: “${rule}”!`;
+              return `Chủ xị ${owner.name} ra luật: “${rule}”!`;
             }
             default:
               return '';

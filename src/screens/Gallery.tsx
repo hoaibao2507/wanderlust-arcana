@@ -20,8 +20,8 @@ export function Gallery() {
           ‹
         </button>
         <div>
-          <p className="eyebrow">Grimoire</p>
-          <h2 className="h2">Thư viện bộ bài</h2>
+          <p className="eyebrow">Bộ sưu tập</p>
+          <h2 className="h2">Xem bộ bài</h2>
         </div>
       </header>
       <div className="gallery-tabs">

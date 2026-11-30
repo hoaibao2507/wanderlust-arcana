@@ -45,12 +45,12 @@ export function Landing() {
         animate={{ opacity: 1 }}
         transition={{ delay: 0.6, duration: 1 }}
       >
-        <p className="eyebrow">✦ Bộ bài của những lữ khách ✦</p>
+        <p className="eyebrow">✦ Bộ bài nhậu cho hội đi chơi ✦</p>
         <h1 className="logo">
-          Wanderlust
-          <span>Arcana</span>
+          Cạn Ly
+          <span>Lên Đường</span>
         </h1>
-        <p className="tagline">Rút một lá, mở một lời tiên tri — thử thách, chén phạt và những quyền năng bí ẩn cho chuyến đi của cả nhóm.</p>
+        <p className="tagline">Rút một lá, chơi một trò — thử thách, ly phạt và những đặc quyền bá đạo cho cả hội trên mọi chuyến đi.</p>
       </motion.div>
 
       <motion.div
@@ -61,14 +61,14 @@ export function Landing() {
       >
         {hasSave && (
           <button className="btn btn-primary btn-glow" onClick={() => begin(true)}>
-            Tiếp tục hành trình
+            Chơi tiếp ván cũ
           </button>
         )}
         <button className={`btn ${hasSave ? 'btn-ghost' : 'btn-primary btn-glow'}`} onClick={() => begin(false)}>
-          {hasSave ? 'Hành trình mới' : 'Bắt đầu hành trình'}
+          {hasSave ? 'Ván mới' : 'Vô cuộc thôi!'}
         </button>
         <button className="btn btn-link" onClick={() => goTo('gallery')}>
-          Xem thư viện bộ bài
+          Xem bộ bài
         </button>
         <p className="fineprint">Vui vẻ & văn minh · Uống có trách nhiệm · Đồ uống gì cũng được</p>
       </motion.div>

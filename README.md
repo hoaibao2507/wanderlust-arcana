@@ -1,6 +1,8 @@
-# Wanderlust Arcana
+# Cạn Ly Lên Đường
 
-Party card game kiểu bài Tarot huyền bí cho những chuyến đi cùng hội bạn — chơi chuyền tay trên một điện thoại (Pass & Play), chạy offline như một app (PWA).
+Bộ bài nhậu cho những chuyến đi cùng hội bạn — thử thách, ly phạt và trò chơi cả bàn. Chơi chuyền tay trên một điện thoại (Pass & Play), chạy offline như một app (PWA).
+
+Chơi ngay: https://hoaibao2507.github.io/wanderlust-arcana/
 
 ## Chạy thử
 
@@ -11,24 +13,26 @@ npm run build      # bản production + service worker offline trong dist/
 npm run preview    # xem thử bản build
 ```
 
+Mỗi lần push lên `main`, GitHub Actions tự build và deploy lên GitHub Pages (`.github/workflows/deploy.yml`).
+
 ## Bộ bài (123 lá)
 
 | Nhóm | Số lá | Ghi chú |
 |---|---|---|
-| Thử Thách (Trials) | 56 | ~45% — tăng mạnh so với đặc tả |
-| Chén Phạt (Chalices) | 42 | ~34% — gồm 2 lá Chén Thánh Đầy Tràn |
-| Sự Kiện (Cosmos) | 16 | cả bàn cùng chơi |
-| Bảo Vệ (Shields) | 4 | ~7% gộp với Quyền Năng — giảm để ván dài hơn |
-| Quyền Năng (Artifacts) | 5 | |
+| Thử Thách | 56 | ~45% — làm hoặc chịu phạt |
+| Ly Phạt | 42 | ~34% — gồm 2 lá Ly Chung Cả Đoàn |
+| Cả Bàn | 16 | cả bàn cùng chơi |
+| Miễn Phạt | 4 | ~7% gộp với Đặc Quyền — ít để ván dài hơn |
+| Đặc Quyền | 5 | |
 
-Toàn bộ nội dung lá bài nằm trong `src/data/cards.ts`. Trong chữ luật: `**từ khóa**` để in đậm, `{n}` là số ngụm (tự nhân theo mức “Đô”).
+Toàn bộ nội dung lá bài nằm trong `src/data/cards.ts`. Trong chữ luật: `**từ khóa**` để in đậm, `{n}` là số ly ở mức tiêu chuẩn — mức “Đô” Nhẹ nhàng giảm một nửa (tối thiểu nửa ly), Tới bến nhân 1,5 (làm tròn tới nửa ly).
 
 ## Cấu trúc
 
 - `src/game/` — state (Zustand, tự lưu vào localStorage), luật Ly Chung, hiệu ứng theo vòng, túi đồ.
-- `src/components/art/` — minh họa SVG vẽ bằng code (32 biểu tượng × 7 phong cảnh), mặt lưng Celestial Tarot.
-- `src/components/cards/` — mặt bài, lật 3D, hiệu ứng foil theo con quay hồi chuyển, bụi sao.
+- `src/components/art/` — minh họa SVG vẽ bằng code (32 biểu tượng × 7 phong cảnh) và mặt lưng lá bài.
+- `src/components/cards/` — mặt bài, lật 3D, hiệu ứng ánh kim theo con quay hồi chuyển.
 - `src/audio/sfx.ts` — âm thanh tổng hợp bằng Web Audio (không cần file, chạy offline).
-- `src/screens/` — Chào, Thiết lập, Bàn chơi, Thư viện bộ bài, Bảng vinh danh.
+- `src/screens/` — Chào, Thiết lập, Bàn chơi, Xem bộ bài, Bảng vinh danh.
 
 Icon PWA tạo từ `public/icons/icon.svg` bằng `npm run icons`.

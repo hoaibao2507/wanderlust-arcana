@@ -9,7 +9,7 @@ const LAST_NAMES_KEY = 'wanderlust-arcana-last-names';
 
 const VIBES: { id: Vibe; title: string; desc: string; glyph: string }[] = [
   { id: 'CHILL', title: 'Chill & Trò chuyện', desc: 'Quán cafe, homestay, tâm sự đêm khuya', glyph: '☾' },
-  { id: 'PARTY', title: 'Sôi động & Tiệc tùng', desc: 'Bàn nhậu, BBQ, đốt lửa trại', glyph: '✦' },
+  { id: 'PARTY', title: 'Sôi động & Nhậu nhẹt', desc: 'Bàn nhậu, BBQ, đốt lửa trại', glyph: '✦' },
   { id: 'OUTDOOR', title: 'Khám phá & Vận động', desc: 'Bãi biển, công viên, trên xe khách', glyph: '☀' },
 ];
 
@@ -61,8 +61,8 @@ export function Setup() {
           ‹
         </button>
         <div>
-          <p className="eyebrow">Chuẩn bị hành trang</p>
-          <h2 className="h2">Lập đoàn lữ hành</h2>
+          <p className="eyebrow">Chuẩn bị lên đường</p>
+          <h2 className="h2">Lập hội đi chơi</h2>
         </div>
       </header>
 
@@ -82,7 +82,7 @@ export function Setup() {
             ref={inputRef}
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
-            placeholder={names.length < 2 ? 'Nhập tên lữ khách…' : 'Thêm người nữa?'}
+            placeholder={names.length < 2 ? 'Nhập tên thành viên…' : 'Thêm người nữa?'}
             maxLength={18}
             enterKeyHint="done"
             autoComplete="off"
@@ -147,7 +147,7 @@ export function Setup() {
 
       <div className="setup-footer">
         <button className="btn btn-primary btn-glow wide" disabled={!canStart} onClick={start}>
-          Xào bài & khởi hành
+          Xào bài & vô cuộc
         </button>
       </div>
     </div>

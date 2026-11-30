@@ -52,9 +52,9 @@ export function ItemSheet({ target, onClose }: { target: { ownerId: string; uid:
           </div>
           {card.power === 'hermes' &&
             (victims.length ? (
-              <PlayerPicker players={victims} selected={pick} onPick={setPick} label="Cướp từ túi của:" />
+              <PlayerPicker players={victims} selected={pick} onPick={setPick} label="Móc túi của:" />
             ) : (
-              <p className="muted small center">Chưa ai có thẻ trong túi để cướp.</p>
+              <p className="muted small center">Chưa ai có thẻ trong túi để móc.</p>
             ))}
           {card.power === 'compass' && <PlayerPicker players={players} selected={pick} onPick={setPick} label="Người rút lá tiếp theo:" />}
           {card.power === 'scepter' && (
@@ -65,11 +65,11 @@ export function ItemSheet({ target, onClose }: { target: { ownerId: string; uid:
           )}
           {card.power === 'talisman' && (
             <p className={`notice ${cosmosActive ? 'notice-violet' : ''}`}>
-              {cosmosActive ? `Sẽ hóa giải ngay sự kiện “${CARD_MAP[drawn!.cardId].name}” đang diễn ra.` : 'Dùng khi một lá Sự Kiện Toàn Bàn vừa được lật.'}
+              {cosmosActive ? `Sẽ hủy ngay lá “${CARD_MAP[drawn!.cardId].name}” đang diễn ra.` : 'Dùng khi một lá Cả Bàn vừa được lật.'}
             </p>
           )}
           <button className="btn btn-emerald wide" onClick={activate} disabled={needsPick && !pick}>
-            {needsPick && !pick ? 'Chọn một người' : 'Kích hoạt quyền năng ✦'}
+            {needsPick && !pick ? 'Chọn một người' : 'Dùng thẻ ✦'}
           </button>
         </div>
       )}
@@ -83,8 +83,8 @@ export function AllInventorySheet({ open, onClose, onUse }: { open: boolean; onC
   const total = players.reduce((n, p) => n + p.inventory.length, 0);
   return (
     <Sheet open={open} onClose={onClose} title="Túi đồ cả bàn">
-      <p className="muted small">Thẻ Bảo Vệ & Quyền Năng có thể dùng bất cứ lúc nào — kể cả khi chưa tới lượt. Chạm vào thẻ để kích hoạt.</p>
-      {total === 0 && <p className="empty">Chưa ai sở hữu thẻ quyền năng nào. Hãy tiếp tục rút bài!</p>}
+      <p className="muted small">Thẻ Miễn Phạt & Đặc Quyền có thể dùng bất cứ lúc nào — kể cả khi chưa tới lượt. Chạm vào thẻ để dùng.</p>
+      {total === 0 && <p className="empty">Chưa ai có thẻ nào trong túi. Rút tiếp đi!</p>}
       <div className="inv-list">
         {players
           .filter((p) => p.inventory.length)
@@ -120,7 +120,7 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
     if (!n) return;
     addPlayer(n);
     setDraft('');
-    toast(`${n} đã gia nhập đoàn lữ hành!`);
+    toast(`${n} đã nhập hội — rót thêm ly đi!`);
   };
 
   return (
@@ -169,10 +169,10 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
 
         <div className="settings-actions">
           {!confirmEnd ? (
-            <button className="btn btn-ghost wide" onClick={() => setConfirmEnd(true)}>Kết thúc hành trình</button>
+            <button className="btn btn-ghost wide" onClick={() => setConfirmEnd(true)}>Tàn cuộc</button>
           ) : (
             <div className="confirm">
-              <span>Kết thúc ván và xem bảng vinh danh?</span>
+              <span>Tàn cuộc và xem bảng vinh danh?</span>
               <div className="action-row">
                 <button className="btn btn-ghost" onClick={() => setConfirmEnd(false)}>Chưa</button>
                 <button className="btn btn-primary" onClick={() => { setConfirmEnd(false); onClose(); endGame(); }}>Kết thúc</button>
@@ -195,9 +195,9 @@ export function RulesSheet({ open, onClose }: { open: boolean; onClose: () => vo
       <div className="rules">
         <ol>
           <li>Chuyền điện thoại theo vòng. Tới lượt ai, người đó <strong>chạm vào bộ bài</strong> để rút một lá.</li>
-          <li>Đọc to lá bài cho cả bàn. Làm theo, hoặc <strong>chịu phạt</strong> bằng số ngụm ghi trên nút.</li>
-          <li>Lá <strong>Bảo Vệ / Quyền Năng</strong> được cất vào túi đồ — dùng bất cứ lúc nào, kể cả ngoài lượt.</li>
-          <li>Luật tạm thời (Luật Cấm, Bạn Đồng Hành, Ly Chung…) hiện ở thanh trên cùng, tự hết hạn sau số vòng ghi trên thẻ.</li>
+          <li>Đọc to lá bài cho cả bàn. Làm theo, hoặc <strong>chịu phạt</strong> bằng số ly ghi trên nút.</li>
+          <li>Lá <strong>Miễn Phạt / Đặc Quyền</strong> được cất vào túi đồ — dùng bất cứ lúc nào, kể cả ngoài lượt.</li>
+          <li>Luật tạm thời (Luật Cấm, Cặp Bài Trùng, Ly Chung…) hiện ở thanh trên cùng, tự hết hạn sau số vòng ghi trên thẻ.</li>
           <li>Bộ bài cạn sẽ được xào lại — chơi bao lâu tùy thích!</li>
         </ol>
         <div className="rule-cats">
@@ -212,7 +212,7 @@ export function RulesSheet({ open, onClose }: { open: boolean; onClose: () => vo
           ))}
         </div>
         <p className="muted small">
-          “Ngụm” là ngụm của bất kỳ đồ uống nào — nước lọc, trà, nước ngọt hay bia. Người cầm lái luôn chỉ uống nước. Ai không muốn tham gia thử thách nào cũng được tôn trọng: vui là chính!
+          “Ly” là ly của bất kỳ đồ uống nào — bia, nước ngọt, trà hay nước lọc. Mức “Đô” quyết định số ly: Nhẹ nhàng giảm một nửa, Tới bến nhân 1,5. Người cầm lái luôn chỉ uống nước. Ai không muốn tham gia thử thách nào cũng được tôn trọng: vui là chính!
         </p>
       </div>
     </Sheet>

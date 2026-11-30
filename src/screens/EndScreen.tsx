@@ -1,11 +1,12 @@
 import { motion } from 'framer-motion';
 import { useGame } from '../game/store';
+import { cupLabel } from '../game/text';
 import type { Player, PlayerStats } from '../game/types';
-const TITLES: { key: keyof PlayerStats; title: string; en: string; desc: string }[] = [
-  { key: 'done', title: 'Chiến Binh Bất Bại', en: 'The Champion', desc: 'hoàn thành nhiều thử thách nhất' },
-  { key: 'refused', title: 'Kẻ Né Tránh Huyền Thoại', en: 'The Escapist', desc: 'chịu phạt nhiều nhất' },
-  { key: 'itemsUsed', title: 'Pháp Sư Quyền Năng', en: 'The Archmage', desc: 'dùng nhiều thẻ quyền năng nhất' },
-  { key: 'drawn', title: 'Con Cưng Định Mệnh', en: 'Fate’s Favourite', desc: 'rút nhiều lá nhất' },
+const TITLES: { key: keyof PlayerStats; title: string; tag: string; desc: string }[] = [
+  { key: 'done', title: 'Chiến Thần Bàn Nhậu', tag: 'Bất bại', desc: 'hoàn thành nhiều thử thách nhất' },
+  { key: 'sips', title: 'Tửu Lượng Vô Đối', tag: 'Uống nhiều nhất', desc: 'uống phạt nhiều ly nhất' },
+  { key: 'refused', title: 'Vua Né Kèo', tag: 'Chịu phạt', desc: 'từ chối thử thách nhiều nhất' },
+  { key: 'itemsUsed', title: 'Cao Thủ Chơi Chiêu', tag: 'Đặc quyền', desc: 'dùng nhiều thẻ nhất' },
 ];
 
 function leader(players: Player[], key: keyof PlayerStats) {
@@ -26,10 +27,10 @@ export function EndScreen() {
   return (
     <div className="screen end">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-        <p className="eyebrow">✦ Hành trình khép lại ✦</p>
+        <p className="eyebrow">✦ Tàn cuộc ✦</p>
         <h2 className="h2 center">Bảng Vinh Danh</h2>
         <p className="muted center small">
-          {turnCount} lá đã được lật · {minutes} phút phiêu lưu · {players.length} lữ khách
+          {turnCount} lá đã được lật · {minutes} phút quẩy · {players.length} chiến hữu
         </p>
       </motion.div>
 
@@ -44,10 +45,10 @@ export function EndScreen() {
               animate={{ opacity: 1, rotateY: 0 }}
               transition={{ delay: 0.3 + i * 0.15, duration: 0.6 }}
             >
-              <span className="honor-en">{t.en}</span>
+              <span className="honor-en">{t.tag}</span>
               <strong className="honor-title">{t.title}</strong>
               <span className="honor-name">{l ? l.names.join(' & ') : '—'}</span>
-              <span className="muted small">{l ? `${t.desc} (${l.value})` : 'chưa có ai'}</span>
+              <span className="muted small">{l ? `${t.desc} (${t.key === 'sips' ? cupLabel(l.value) : l.value})` : 'chưa có ai'}</span>
             </motion.div>
           );
         })}
@@ -56,11 +57,11 @@ export function EndScreen() {
       <table className="stats">
         <thead>
           <tr>
-            <th>Lữ khách</th>
+            <th>Chiến hữu</th>
             <th>Rút</th>
             <th>Xong</th>
-            <th>Phạt</th>
-            <th>Ngụm phạt</th>
+            <th>Né</th>
+            <th>Ly phạt</th>
           </tr>
         </thead>
         <tbody>
@@ -70,7 +71,7 @@ export function EndScreen() {
               <td>{p.stats.drawn}</td>
               <td>{p.stats.done}</td>
               <td>{p.stats.refused}</td>
-              <td>{p.stats.sips}</td>
+              <td>{p.stats.sips.toLocaleString('vi-VN')}</td>
             </tr>
           ))}
         </tbody>
@@ -78,7 +79,7 @@ export function EndScreen() {
 
       <div className="end-actions">
         <button className="btn btn-primary btn-glow wide" onClick={() => startGame(players.map((p) => p.name), vibes, intensity)}>
-          Ván mới cùng đoàn này
+          Làm ván nữa cùng hội này
         </button>
         <button className="btn btn-link" onClick={resetAll}>
           Về màn hình chính

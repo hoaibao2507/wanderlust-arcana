@@ -49,14 +49,14 @@ export function Timer({ seconds }: { seconds: number }) {
         <text x="28" y="33" textAnchor="middle" fontSize="15" fill="#F3E5AB" fontFamily="Cinzel, serif">{left}</text>
       </svg>
       <div className="widget-copy">
-        <strong>{left === 0 ? 'Hết giờ!' : running ? 'Đang đếm ngược…' : `Đồng hồ cát ${seconds} giây`}</strong>
+        <strong>{left === 0 ? 'Hết giờ!' : running ? 'Đang đếm ngược…' : `Đếm ngược ${seconds} giây`}</strong>
         <button className="btn btn-small" onClick={start}>{running ? 'Đếm lại' : left === 0 ? 'Chạy lại' : 'Bắt đầu'}</button>
       </div>
     </div>
   );
 }
 
-/** Coin of Fate: Sun (point at someone) or Moon (you drink). */
+/** Heads ('sun', point at someone) or tails ('moon', you drink). */
 export function CoinFlip() {
   const [result, setResult] = useState<'sun' | 'moon' | null>(null);
   const [spins, setSpins] = useState(0);
@@ -78,18 +78,18 @@ export function CoinFlip() {
         animate={{ rotateY: spins * 1800 + (result === 'moon' ? 180 : 0) }}
         transition={{ duration: 1.1, ease: [0.2, 0.8, 0.3, 1] }}
       >
-        <span className="coin-face sun">☀</span>
-        <span className="coin-face moon">☾</span>
+        <span className="coin-face sun">N</span>
+        <span className="coin-face moon">S</span>
       </motion.div>
       <div className="widget-copy">
-        <strong>{result === 'sun' ? 'Mặt Trời — bạn chỉ định!' : result === 'moon' ? 'Mặt Trăng — bạn uống!' : 'Tung đồng xu định mệnh'}</strong>
+        <strong>{result === 'sun' ? 'Ngửa — bạn chỉ định!' : result === 'moon' ? 'Sấp — bạn uống!' : 'Sấp hay ngửa?'}</strong>
         <button className="btn btn-small" onClick={flip}>{spins ? 'Tung lại' : 'Tung xu'}</button>
       </div>
     </div>
   );
 }
 
-/** Cosmic roulette: cycles through players and lands on one at random. */
+/** Roulette: cycles through players and lands on one at random. */
 export function Roulette({ players }: { players: Player[] }) {
   const [idx, setIdx] = useState<number | null>(null);
   const [spinning, setSpinning] = useState(false);

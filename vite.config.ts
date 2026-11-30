@@ -11,9 +11,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icons/icon.svg', 'icons/apple-touch-icon.png'],
       manifest: {
-        name: 'Wanderlust Arcana — Bộ bài lữ hành',
-        short_name: 'Wanderlust Arcana',
-        description: 'Party card game huyền bí cho những chuyến đi cùng hội bạn.',
+        name: 'Cạn Ly Lên Đường — Bộ bài nhậu đi chơi',
+        short_name: 'Cạn Ly',
+        description: 'Bộ bài nhậu với thử thách & ly phạt cho những chuyến đi cùng hội bạn.',
         lang: 'vi',
         theme_color: '#0B0E14',
         background_color: '#0B0E14',
