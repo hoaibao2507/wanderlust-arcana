@@ -341,7 +341,22 @@ export const useGame = create<GameStore>()(
         resetAll: () => set({ ...initial, sound: get().sound }),
       };
     },
-    { name: 'wanderlust-arcana-save-v1', version: 1 },
+    {
+      name: 'wanderlust-arcana-save-v1',
+      version: 1,
+      // A saved game may still hold cards that were later removed from the deck: drop them on load.
+      merge: (persisted, current) => {
+        const saved = (persisted ?? {}) as Partial<GameData>;
+        const known = (cardId: string) => cardId.split('#')[0] in CARD_MAP;
+        return {
+          ...current,
+          ...saved,
+          deck: (saved.deck ?? []).filter(known),
+          drawn: saved.drawn && known(saved.drawn.cardId) ? saved.drawn : null,
+          players: (saved.players ?? []).map((p) => ({ ...p, inventory: p.inventory.filter((i) => known(i.cardId)) })),
+        };
+      },
+    },
   ),
 );
 

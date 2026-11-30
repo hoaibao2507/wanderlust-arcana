@@ -15,13 +15,13 @@ npm run preview    # xem thử bản build
 
 Mỗi lần push lên `main`, GitHub Actions tự build và deploy lên GitHub Pages (`.github/workflows/deploy.yml`).
 
-## Bộ bài (123 lá)
+## Bộ bài (124 lá)
 
 | Nhóm | Số lá | Ghi chú |
 |---|---|---|
-| Thử Thách | 56 | ~45% — làm hoặc chịu phạt |
-| Ly Phạt | 42 | ~34% — gồm 2 lá Ly Chung Cả Đoàn |
-| Cả Bàn | 16 | cả bàn cùng chơi |
+| Thử Thách | 60 | ~48% — làm hoặc chịu phạt, gồm 8 lá nói thật / bị hỏi |
+| Ly Phạt | 39 | ~31% |
+| Cả Bàn | 16 | cả bàn cùng chơi, gồm 2 lá hỏi nhau |
 | Miễn Phạt | 4 | ~7% gộp với Đặc Quyền — ít để ván dài hơn |
 | Đặc Quyền | 5 | |
 
@@ -29,7 +29,7 @@ Toàn bộ nội dung lá bài nằm trong `src/data/cards.ts`. Trong chữ lu�
 
 ## Cấu trúc
 
-- `src/game/` — state (Zustand, tự lưu vào localStorage), luật Ly Chung, hiệu ứng theo vòng, túi đồ.
+- `src/game/` — state (Zustand, tự lưu vào localStorage), hiệu ứng theo vòng, túi đồ.
 - `src/components/art/` — minh họa SVG vẽ bằng code (32 biểu tượng × 7 phong cảnh) và mặt lưng lá bài.
 - `src/components/cards/` — mặt bài, lật 3D, hiệu ứng ánh kim theo con quay hồi chuyển.
 - `src/audio/sfx.ts` — âm thanh tổng hợp bằng Web Audio (không cần file, chạy offline).
