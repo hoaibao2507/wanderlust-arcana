@@ -136,13 +136,13 @@ export function Reveal({ drawn, fromRect, getInventoryRect, onOpenInventory }: P
               )}
 
               <div className="action-row">
-                {card.category === 'TRIAL' && (
+                {(card.category === 'TRIAL' || card.category === 'TRUTH') && (
                   <>
                     <button className="btn btn-ghost" onClick={() => finish('refused')}>
                       Chịu phạt · {penalty}
                     </button>
                     <button className="btn btn-primary" onClick={() => finish('done')}>
-                      Hoàn thành ✓
+                      {card.category === 'TRUTH' ? 'Đã nói thật ✓' : 'Hoàn thành ✓'}
                     </button>
                   </>
                 )}

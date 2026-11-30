@@ -187,7 +187,7 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
 }
 
 /* ───────────── How to play ───────────── */
-const CATS: Category[] = ['TRIAL', 'CHALICE', 'COSMOS', 'SHIELD', 'ARTIFACT'];
+const CATS: Category[] = ['TRIAL', 'TRUTH', 'CHALICE', 'COSMOS', 'SHIELD', 'ARTIFACT'];
 
 export function RulesSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const counts = CATS.map((c) => ALL_CARDS.filter((x) => x.category === c).reduce((n, x) => n + (x.copies ?? 1), 0));  return (
@@ -197,7 +197,7 @@ export function RulesSheet({ open, onClose }: { open: boolean; onClose: () => vo
           <li>Chuyền điện thoại theo vòng. Tới lượt ai, người đó <strong>chạm vào bộ bài</strong> để rút một lá.</li>
           <li>Đọc to lá bài cho cả bàn. Làm theo, hoặc <strong>chịu phạt</strong> bằng số ly ghi trên nút.</li>
           <li>Lá <strong>Miễn Phạt / Đặc Quyền</strong> được cất vào túi đồ — dùng bất cứ lúc nào, kể cả ngoài lượt.</li>
-          <li>Luật tạm thời (Luật Cấm, Cặp Bài Trùng, Vua Bia…) hiện ở thanh trên cùng, tự hết hạn sau số vòng ghi trên thẻ.</li>
+          <li>Luật tạm thời (Cặp Bài Trùng, Vua Bia, Trưởng Đoàn…) hiện ở thanh trên cùng, tự hết hạn sau số vòng ghi trên thẻ.</li>
           <li>Bộ bài cạn sẽ được xào lại — chơi bao lâu tùy thích!</li>
         </ol>
         <div className="rule-cats">

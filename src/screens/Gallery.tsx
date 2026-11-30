@@ -4,7 +4,7 @@ import { ALL_CARDS, CATEGORY_INFO } from '../data/cards';
 import { useGame } from '../game/store';
 import type { Category } from '../game/types';
 
-const TABS: (Category | 'ALL')[] = ['ALL', 'TRIAL', 'CHALICE', 'COSMOS', 'SHIELD', 'ARTIFACT'];
+const TABS: (Category | 'ALL')[] = ['ALL', 'TRIAL', 'TRUTH', 'CHALICE', 'COSMOS', 'SHIELD', 'ARTIFACT'];
 
 /** Browse every card in the deck. */
 export function Gallery() {

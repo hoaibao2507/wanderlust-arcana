@@ -1,4 +1,4 @@
-export type Category = 'TRIAL' | 'CHALICE' | 'SHIELD' | 'ARTIFACT' | 'COSMOS';
+export type Category = 'TRIAL' | 'TRUTH' | 'CHALICE' | 'SHIELD' | 'ARTIFACT' | 'COSMOS';
 export type Vibe = 'CHILL' | 'PARTY' | 'OUTDOOR';
 export type Intensity = 'LIGHT' | 'FUN' | 'WILD';
 
@@ -9,7 +9,9 @@ export type Motif =
   | 'mirror' | 'hourglass' | 'scepter' | 'wing' | 'dice' | 'camera' | 'mask'
   | 'mountain' | 'wave' | 'campfire' | 'key' | 'eye' | 'crown' | 'feather'
   | 'lantern' | 'bus' | 'balloon' | 'music' | 'scroll' | 'heart' | 'plane'
-  | 'suitcase' | 'bell' | 'tent';
+  | 'suitcase' | 'bell' | 'tent'
+  | 'speech' | 'phone' | 'mic' | 'guitar' | 'palm' | 'scooter' | 'cheers' | 'bottle'
+  | 'ring' | 'sunglasses' | 'ticket' | 'skewer' | 'lock' | 'clock' | 'pin';
 
 /** In-app helpers a card can trigger when it is revealed. */
 export type CardEffect =

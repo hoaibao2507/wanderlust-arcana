@@ -372,4 +372,210 @@ export const MOTIFS: Record<Motif, (p: P) => ReactNode> = {
       {sparkle(84, 30, 3, g)}
     </>
   ),
+
+  /* ── Travel, drinks & table-talk ── */
+  speech: ({ g, a }) => (
+    <>
+      <path d="M18 14 H62 Q70 14 70 22 V48 Q70 56 62 56 H34 L20 68 V56 H18 Q10 56 10 48 V22 Q10 14 18 14 Z" fill={a} fillOpacity=".3" strokeWidth="2.6" />
+      <circle cx="26" cy="35" r="3.4" fill={g} stroke="none" />
+      <circle cx="40" cy="35" r="3.4" fill={g} stroke="none" />
+      <circle cx="54" cy="35" r="3.4" fill={g} stroke="none" />
+      <path d="M48 44 H82 Q90 44 90 52 V72 Q90 80 82 80 H80 V92 L68 80 H48 Q40 80 40 72 V52 Q40 44 48 44 Z" fill="#0B0E14" fillOpacity=".55" strokeWidth="2.4" />
+      <path d="M58 56 Q60 50 66 50 Q72 50 72 56 Q72 61 66 62 V66" strokeWidth="2.6" />
+      <circle cx="66" cy="72" r="2.2" fill={g} stroke="none" />
+      {sparkle(88, 22, 5, g)}
+    </>
+  ),
+  phone: ({ g, a }) => (
+    <>
+      <rect x="28" y="8" width="44" height="84" rx="8" fill={a} fillOpacity=".2" strokeWidth="2.6" />
+      <rect x="33" y="18" width="34" height="60" rx="2" strokeWidth="1.3" />
+      <line x1="44" y1="13" x2="56" y2="13" strokeWidth="1.6" />
+      <circle cx="50" cy="85" r="3" fill={g} />
+      <rect x="36" y="24" width="20" height="8" rx="3" fill={g} fillOpacity=".7" stroke="none" />
+      <rect x="44" y="36" width="20" height="8" rx="3" fill={a} fillOpacity=".8" stroke="none" />
+      <rect x="36" y="48" width="16" height="8" rx="3" fill={g} fillOpacity=".7" stroke="none" />
+      <rect x="48" y="60" width="16" height="8" rx="3" fill={a} fillOpacity=".8" stroke="none" />
+      <path d="M80 22 Q86 16 90 22 M78 14 Q86 4 96 14" strokeWidth="1.6" />
+      {sparkle(14, 30, 4, g)}
+    </>
+  ),
+  mic: ({ g, a }) => (
+    <>
+      <rect x="36" y="8" width="28" height="42" rx="14" fill={a} fillOpacity=".3" strokeWidth="2.6" />
+      <path d="M38 20 H62 M37 29 H63 M38 38 H62" strokeWidth="1.2" />
+      <path d="M26 38 Q26 64 50 64 Q74 64 74 38" strokeWidth="2.4" />
+      <line x1="50" y1="64" x2="50" y2="82" strokeWidth="2.6" />
+      <path d="M34 88 H66" strokeWidth="4.5" stroke={g} />
+      <path d="M84 24 V12 L92 10 V22" strokeWidth="1.6" />
+      <circle cx="82" cy="24" r="2.6" fill={g} stroke="none" />
+      <circle cx="90" cy="22" r="2.6" fill={g} stroke="none" />
+      {sparkle(14, 24, 4.5, g)}
+      {sparkle(18, 60, 2.8, g)}
+    </>
+  ),
+  guitar: ({ g, a }) => (
+    <g transform="rotate(35 50 50)">
+      <rect x="46" y="6" width="8" height="34" fill={g} fillOpacity=".35" strokeWidth="1.6" />
+      <rect x="43" y="0" width="14" height="9" rx="2" fill={g} />
+      <path d="M50 34 Q64 34 64 46 Q64 53 58 56 Q72 60 72 72 Q72 90 50 90 Q28 90 28 72 Q28 60 42 56 Q36 53 36 46 Q36 34 50 34 Z" fill={a} fillOpacity=".35" strokeWidth="2.6" />
+      <circle cx="50" cy="66" r="6.5" fill="#0B0E14" strokeWidth="1.6" />
+      <path d="M48 8 V82 M52 8 V82" strokeWidth=".8" />
+      <rect x="41" y="78" width="18" height="4" rx="1" fill={g} stroke="none" />
+    </g>
+  ),
+  palm: ({ g, a }) => (
+    <>
+      <path d="M50 90 Q46 64 56 36" strokeWidth="5" />
+      <path d="M47 80 H54 M47 70 H55 M49 60 H56 M51 50 H57" strokeWidth="1.2" />
+      <path d="M56 36 Q40 18 16 28 Q36 26 56 36 Z" fill={a} fillOpacity=".45" />
+      <path d="M56 36 Q68 14 90 20 Q70 22 56 36 Z" fill={a} fillOpacity=".45" />
+      <path d="M56 36 Q32 38 22 58 Q36 42 56 36 Z" fill={g} fillOpacity=".35" />
+      <path d="M56 36 Q80 38 88 58 Q76 42 56 36 Z" fill={g} fillOpacity=".35" />
+      <path d="M56 36 Q52 18 60 6 Q60 22 56 36 Z" fill={a} fillOpacity=".45" />
+      <circle cx="52" cy="40" r="3.6" fill={g} />
+      <circle cx="59" cy="41" r="3.2" fill={g} />
+      <path d="M22 90 Q50 80 82 90" strokeWidth="1.8" />
+      <circle cx="20" cy="70" r="6" fill={g} fillOpacity=".5" stroke="none" />
+    </>
+  ),
+  scooter: ({ g, a }) => (
+    <>
+      <circle cx="24" cy="74" r="11" fill="#0B0E14" strokeWidth="2.6" />
+      <circle cx="76" cy="74" r="11" fill="#0B0E14" strokeWidth="2.6" />
+      <circle cx="24" cy="74" r="3" fill={g} />
+      <circle cx="76" cy="74" r="3" fill={g} />
+      <path d="M32 24 L24 74" strokeWidth="2.6" />
+      <path d="M30 30 Q44 46 38 66 H30 Q26 46 30 30 Z" fill={a} fillOpacity=".4" strokeWidth="2.2" />
+      <path d="M36 66 H58" strokeWidth="3" />
+      <path d="M56 68 Q52 50 68 48 H86 Q94 50 92 62 Q90 68 82 68 Z" fill={a} fillOpacity=".4" strokeWidth="2.4" />
+      <path d="M58 46 Q72 38 86 44" strokeWidth="4.5" />
+      <path d="M22 22 H40" strokeWidth="3" />
+      <circle cx="31" cy="30" r="4" fill={g} />
+      <path d="M2 48 H12 M4 56 H14 M2 64 H10" strokeWidth="1.4" />
+    </>
+  ),
+  cheers: ({ g, a }) => (
+    <>
+      <g transform="rotate(10 30 88)">
+        <path d="M16 32 H44 L40 88 H20 Z" fill={a} fillOpacity=".3" strokeWidth="2.6" />
+        <path d="M14 34 Q18 22 26 27 Q32 19 38 27 Q46 24 46 34 Z" fill="#fff8dc" fillOpacity=".85" />
+        <circle cx="26" cy="56" r="1.6" fill={g} stroke="none" />
+        <circle cx="33" cy="68" r="1.3" fill={g} stroke="none" />
+      </g>
+      <g transform="rotate(-10 70 88)">
+        <path d="M56 32 H84 L80 88 H60 Z" fill={a} fillOpacity=".3" strokeWidth="2.6" />
+        <path d="M54 34 Q58 22 66 27 Q72 19 78 27 Q86 24 86 34 Z" fill="#fff8dc" fillOpacity=".85" />
+        <circle cx="66" cy="60" r="1.6" fill={g} stroke="none" />
+        <circle cx="73" cy="50" r="1.3" fill={g} stroke="none" />
+      </g>
+      {sparkle(50, 12, 6.5, g)}
+      <path d="M38 8 L42 12 M62 8 L58 12" strokeWidth="1.6" />
+    </>
+  ),
+  bottle: ({ g, a }) => (
+    <>
+      <rect x="42" y="6" width="16" height="8" rx="1.5" fill={g} />
+      <path d="M44 14 V30 Q32 38 32 52 V86 Q32 92 38 92 H62 Q68 92 68 86 V52 Q68 38 56 30 V14" fill={a} fillOpacity=".3" strokeWidth="2.6" />
+      <rect x="36" y="54" width="28" height="22" rx="2" fill={g} fillOpacity=".35" />
+      <path d="M42 62 H58 M44 68 H56" strokeWidth="1.4" />
+      <circle cx="42" cy="44" r="1.8" fill={g} stroke="none" />
+      <circle cx="56" cy="40" r="1.3" fill={g} stroke="none" />
+      <circle cx="50" cy="84" r="1.5" fill={g} stroke="none" />
+      {sparkle(80, 24, 5, g)}
+      {sparkle(20, 40, 3, g)}
+    </>
+  ),
+  ring: ({ g, a }) => (
+    <>
+      <ellipse cx="50" cy="64" rx="26" ry="24" strokeWidth="4.5" />
+      <ellipse cx="50" cy="64" rx="20" ry="18" strokeWidth="1.2" />
+      <path d="M36 30 L43 21 H57 L64 30 L50 46 Z" fill={a} fillOpacity=".5" strokeWidth="2.2" />
+      <path d="M36 30 H64 M43 21 L50 30 L57 21 M50 30 V46" strokeWidth="1" />
+      <path d="M44 44 L48 40 M56 44 L52 40" strokeWidth="1.6" />
+      {sparkle(74, 18, 5.5, g)}
+      {sparkle(24, 20, 3.5, g)}
+      {sparkle(84, 40, 2.8, g)}
+    </>
+  ),
+  sunglasses: ({ g, a }) => (
+    <>
+      <path d="M42 40 Q50 33 58 40" strokeWidth="2.6" />
+      <path d="M8 36 H42 V46 Q42 64 26 64 Q10 64 8 46 Z" fill={a} fillOpacity=".5" strokeWidth="2.6" />
+      <path d="M58 36 H92 V46 Q90 64 74 64 Q58 64 58 46 Z" fill={a} fillOpacity=".5" strokeWidth="2.6" />
+      <path d="M14 44 L22 40 M64 44 L72 40" stroke="#fff8dc" strokeWidth="2.2" />
+      <circle cx="32" cy="54" r="3" fill={g} stroke="none" />
+      <circle cx="82" cy="54" r="3" fill={g} stroke="none" />
+      <path d="M8 36 L2 32 M92 36 L98 32" strokeWidth="2" />
+      <path d="M12 84 Q30 76 48 84 T86 84" strokeWidth="1.6" />
+      {sparkle(78, 16, 5.5, g)}
+    </>
+  ),
+  ticket: ({ g, a }) => (
+    <>
+      <path d="M10 28 H90 V44 Q84 44 84 50 Q84 56 90 56 V72 H10 V56 Q16 56 16 50 Q16 44 10 44 Z" fill={a} fillOpacity=".25" strokeWidth="2.6" />
+      <line x1="66" y1="30" x2="66" y2="70" strokeDasharray="2 3" strokeWidth="1.4" />
+      <path d="M22 52 L46 44 L40 52 L46 60 Z" fill={g} />
+      <path d="M22 38 H42 M24 66 H56 M50 50 H58" strokeWidth="1.4" />
+      {[72, 75, 77, 80, 83].map((x) => (
+        <line key={x} x1={x} y1="54" x2={x} y2="66" strokeWidth={x % 2 ? 1.2 : 2} />
+      ))}
+      <path d="M72 38 H84 M72 45 H80" strokeWidth="1.4" />
+      {sparkle(82, 16, 4.5, g)}
+      {sparkle(16, 84, 3, g)}
+    </>
+  ),
+  skewer: ({ g, a }) => (
+    <>
+      <g transform="rotate(-30 50 50)">
+        <line x1="50" y1="4" x2="50" y2="86" strokeWidth="2" />
+        <rect x="40" y="14" width="20" height="13" rx="3" fill={a} fillOpacity=".55" />
+        <circle cx="50" cy="38" r="9" fill={g} fillOpacity=".45" />
+        <rect x="40" y="49" width="20" height="13" rx="3" fill={a} fillOpacity=".55" />
+        <circle cx="50" cy="72" r="8" fill={g} fillOpacity=".45" />
+        <rect x="47" y="82" width="6" height="14" rx="2" fill={g} />
+      </g>
+      <path d="M78 34 Q72 26 78 18 Q84 10 78 2 M88 40 Q82 32 88 24" strokeWidth="1.4" />
+      <path d="M14 94 Q18 80 24 87 Q27 76 33 87 Q37 80 40 94 Z" fill={a} fillOpacity=".55" />
+    </>
+  ),
+  lock: ({ g, a }) => (
+    <>
+      <path d="M32 44 V30 Q32 12 50 12 Q68 12 68 30 V44" strokeWidth="4.5" />
+      <rect x="20" y="44" width="60" height="46" rx="8" fill={a} fillOpacity=".3" strokeWidth="2.6" />
+      <circle cx="50" cy="62" r="6" fill={g} />
+      <path d="M47 66 L45 78 H55 L53 66 Z" fill={g} />
+      {[[28, 52], [72, 52], [28, 82], [72, 82]].map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="2" fill={g} stroke="none" />
+      ))}
+      {sparkle(86, 20, 4.5, g)}
+      {sparkle(12, 28, 3, g)}
+    </>
+  ),
+  clock: ({ g, a }) => (
+    <>
+      <path d="M14 30 A14 14 0 0 1 34 12 Z" fill={g} />
+      <path d="M86 30 A14 14 0 0 0 66 12 Z" fill={g} />
+      <path d="M50 20 V14 M44 14 H56" strokeWidth="2" />
+      <circle cx="50" cy="54" r="34" fill={a} fillOpacity=".25" strokeWidth="2.8" />
+      <circle cx="50" cy="54" r="28" strokeWidth="1.2" />
+      {Array.from({ length: 12 }, (_, i) => (
+        <line key={i} x1="50" y1="28" x2="50" y2={i % 3 ? 31 : 33} transform={`rotate(${i * 30} 50 54)`} strokeWidth={i % 3 ? 1.2 : 2} />
+      ))}
+      <path d="M50 54 V36 M50 54 L62 60" strokeWidth="3" />
+      <circle cx="50" cy="54" r="3" fill={g} />
+      <path d="M28 84 L20 94 M72 84 L80 94" strokeWidth="3" />
+      <path d="M6 48 Q2 54 6 60 M94 48 Q98 54 94 60" strokeWidth="1.4" />
+    </>
+  ),
+  pin: ({ g, a }) => (
+    <>
+      <ellipse cx="50" cy="90" rx="22" ry="4" strokeWidth="1.4" />
+      <path d="M50 90 Q22 60 22 38 Q22 10 50 10 Q78 10 78 38 Q78 60 50 90 Z" fill={a} fillOpacity=".35" strokeWidth="2.8" />
+      <circle cx="50" cy="38" r="12" fill={g} />
+      <circle cx="50" cy="38" r="5" fill="#0B0E14" stroke="none" />
+      {sparkle(86, 20, 5, g)}
+      {sparkle(14, 62, 3, g)}
+    </>
+  ),
 };
