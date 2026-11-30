@@ -15,12 +15,12 @@ npm run preview    # xem thử bản build
 
 Mỗi lần push lên `main`, GitHub Actions tự build và deploy lên GitHub Pages (`.github/workflows/deploy.yml`).
 
-## Bộ bài (124 lá)
+## Bộ bài (129 lá)
 
 | Nhóm | Số lá | Ghi chú |
 |---|---|---|
-| Thử Thách | 60 | ~48% — làm hoặc chịu phạt, gồm 8 lá nói thật / bị hỏi |
-| Ly Phạt | 39 | ~31% |
+| Thử Thách | 65 | ~50% — làm hoặc chịu phạt, gồm 13 lá nói thật / bị hỏi |
+| Ly Phạt | 39 | ~30% |
 | Cả Bàn | 16 | cả bàn cùng chơi, gồm 2 lá hỏi nhau |
 | Miễn Phạt | 4 | ~7% gộp với Đặc Quyền — ít để ván dài hơn |
 | Đặc Quyền | 5 | |

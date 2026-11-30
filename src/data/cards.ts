@@ -2,7 +2,7 @@ import type { CardDef, CardEffect, Category, ItemPower, Motif, Scene, Vibe } fro
 
 /*
  * Deck composition (≈120 lá) — weighted toward playing longer:
- *   Thử Thách (TRIAL)  ~48%   ·  Ly Phạt (CHALICE)  ~31%
+ *   Thử Thách (TRIAL)  ~50%   ·  Ly Phạt (CHALICE)  ~30%
  *   Cả Bàn   (COSMOS)  ~13%   ·  Miễn Phạt + Đặc Quyền ~8% (ít để ván chơi không bị "né" quá nhiều)
  *
  * In rule text, `{1}` is one cup and `{½}` half a cup at the standard level (see game/text.ts for intensity).
@@ -219,6 +219,21 @@ const TRIALS: CardDef[] = [
   trial('truth-this-or-that', 'Chọn Một Trong Hai', 'CPO', 'compass', 'sea',
     'Người bên phải đưa ra **2 lựa chọn khó** (VD: cả đời chỉ đi biển hay chỉ đi núi?). Chọn một và giải thích. Ngập ngừng quá 10 giây → uống {1}.',
     'Cái khó nhất của chuyến đi là chọn đi đâu.'),
+  trial('truth-what-you-think', 'Nghĩ Gì Về Nhau', 'CPO', 'eye', 'city',
+    'Bạn **thực sự nghĩ gì** về người ngồi bên trái hoặc bên phải mình lúc này? Trả lời thật lòng hoặc uống {1}.',
+    'Ngồi cạnh nhau cả tối, giờ mới dám nói.'),
+  trial('truth-hidden-secret', 'Bí Mật Thầm Kín', 'CPO', 'key', 'stars',
+    'Điều gì bạn từng **giấu kín** mà nếu cả nhóm biết sẽ thay đổi cách họ nhìn bạn? Kể thật hoặc uống {1}.',
+    'Có những chuyện chỉ kể khi đã ngà ngà.'),
+  trial('truth-white-lie', 'Nói Dối Cho Sang', 'CPO', 'mask', 'city',
+    'Bạn đã bao giờ **nói dối** để bản thân trông tốt hơn trước mặt người khác chưa? Kể một lần cụ thể hoặc uống {1}.',
+    'Ai cũng từng “nâng cấp” bản thân một chút.'),
+  trial('truth-unspoken', 'Điều Khó Nói', 'CPO', 'heart', 'clouds',
+    'Có điều gì ở **người yêu hoặc bạn thân** hiện tại khiến bạn thầm khó chịu nhưng chưa bao giờ dám nói ra? Nói thật hoặc uống {1}.',
+    'Thương thì thương, khó chịu vẫn là khó chịu.'),
+  trial('truth-kiss-marry', 'Hôn, Cưới Hay Loại', 'CPO', 'crown', 'stars',
+    'Chọn **ba người trong nhóm** (không phân biệt giới tính) và xếp ai để **hôn, cưới hoặc loại**. Không dám chọn → uống {1}.',
+    'Chỉ là trò chơi thôi… chắc vậy.'),
 ];
 
 /* ───────────────────────── LY PHẠT ───────────────────────── */
