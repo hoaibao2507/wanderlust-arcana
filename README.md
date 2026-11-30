@@ -25,7 +25,7 @@ Mỗi lần push lên `main`, GitHub Actions tự build và deploy lên GitHub P
 | Miễn Phạt | 4 | ~7% gộp với Đặc Quyền — ít để ván dài hơn |
 | Đặc Quyền | 5 | |
 
-Toàn bộ nội dung lá bài nằm trong `src/data/cards.ts`. Trong chữ luật: `**từ khóa**` để in đậm, `{n}` là số ly ở mức tiêu chuẩn — mức “Đô” Nhẹ nhàng giảm một nửa (tối thiểu nửa ly), Tới bến nhân 1,5 (làm tròn tới nửa ly).
+Toàn bộ nội dung lá bài nằm trong `src/data/cards.ts`. Trong chữ luật: `**từ khóa**` để in đậm, `{1}` là 1 ly, `{½}` là nửa ly ở mức tiêu chuẩn. Mỗi lần phạt chỉ nửa ly hoặc 1 ly: mức “Đô” Nhẹ nhàng thì mọi hình phạt là nửa ly, Tới bến thì mọi hình phạt là 1 ly.
 
 ## Cấu trúc
 

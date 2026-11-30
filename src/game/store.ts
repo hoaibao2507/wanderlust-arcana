@@ -255,7 +255,7 @@ export const useGame = create<GameStore>()(
             case 'mirror':
               return `${owner.name} dùng Gậy Ông Đập Lưng Ông — trả ngược về người vừa chỉ định!`;
             case 'dice':
-              return `${owner.name} dùng Gấp Đôi Niềm Vui — số ly vừa phạt được nhân đôi!`;
+              return `${owner.name} châm thêm ly — người vừa bị phạt uống thêm nửa ly!`;
             case 'talisman': {
               const drawnCard = s.drawn ? CARD_MAP[s.drawn.cardId] : null;
               if (drawnCard?.category === 'COSMOS') {
@@ -294,7 +294,7 @@ export const useGame = create<GameStore>()(
                     id: uid(),
                     kind: 'rule',
                     title: `Luật Cấm của ${owner.name}`,
-                    text: `${rule} — vi phạm uống ${cupsText(1, st.intensity)}.`,
+                    text: `${rule} — vi phạm uống ${cupsText(0.5, st.intensity)}.`,
                     untilTurn: st.turnCount + 1 + 2 * st.players.length,
                     playerIds: [owner.id],
                   },

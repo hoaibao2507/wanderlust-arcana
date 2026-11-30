@@ -212,7 +212,7 @@ export function RulesSheet({ open, onClose }: { open: boolean; onClose: () => vo
           ))}
         </div>
         <p className="muted small">
-          “Ly” là ly của bất kỳ đồ uống nào — bia, nước ngọt, trà hay nước lọc. Mức “Đô” quyết định số ly: Nhẹ nhàng giảm một nửa, Tới bến nhân 1,5. Người cầm lái luôn chỉ uống nước. Ai không muốn tham gia thử thách nào cũng được tôn trọng: vui là chính!
+          “Ly” là ly của bất kỳ đồ uống nào — bia, nước ngọt, trà hay nước lọc. Mỗi lần phạt chỉ nửa ly hoặc 1 ly: mức “Đô” Nhẹ nhàng thì luôn nửa ly, Tới bến thì luôn 1 ly. Người cầm lái luôn chỉ uống nước. Ai không muốn tham gia thử thách nào cũng được tôn trọng: vui là chính!
         </p>
       </div>
     </Sheet>
