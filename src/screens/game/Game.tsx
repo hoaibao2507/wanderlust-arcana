@@ -35,24 +35,26 @@ export function Game() {
 
   const round = Math.floor(turnCount / Math.max(1, players.length)) + 1;
 
-  const onDraw = () => {
+  const onDrawRef = useRef<() => void>(() => {});
+  onDrawRef.current = () => {
     if (drawn) return;
     primeAudio();
     setFromRect(deckRef.current?.getBoundingClientRect() ?? null);
     draw();
   };
+  const onDraw = () => onDrawRef.current();
 
   // Keyboard: space / enter draws.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.key === ' ' || e.key === 'Enter') && !drawn && !sheet && !itemTarget && document.activeElement === document.body) {
         e.preventDefault();
-        onDraw();
+        onDrawRef.current();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  });
+  }, [drawn, sheet, itemTarget]);
 
   if (!me) return null;
   const turnsLeft = (until: number) => Math.max(1, Math.ceil((until - turnCount) / players.length));
@@ -81,10 +83,10 @@ export function Game() {
       </header>
 
       <nav className="player-strip" aria-label="Người chơi">
-        {players.map((p, i) => (
+        {players.map((p) => (
           <button
             key={p.id}
-            className={`pchip ${i === players.indexOf(me) ? 'active' : ''}`}
+            className={`pchip ${p.id === me.id ? 'active' : ''}`}
             style={{ ['--hue' as string]: p.hue }}
             onClick={() => setSheet('inventory')}
           >
@@ -104,10 +106,10 @@ export function Game() {
             key={me.id + turnCount}
             className="turn-name"
             style={{ ['--hue' as string]: me.hue }}
-            initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            exit={{ opacity: 0, y: -14, filter: 'blur(6px)' }}
-            transition={{ duration: 0.35 }}
+            initial={{ opacity: 0, y: 10, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.96 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           >
             {me.name}
           </motion.h2>
@@ -160,11 +162,11 @@ export function Game() {
       <section className="table">
         <button ref={deckRef} className="deck" onClick={onDraw} disabled={!!drawn} aria-label="Rút một lá bài">
           {[3, 2, 1].map((k) => (
-            <div key={k} className="deck-layer" style={{ transform: `translate(${k * 2.5}px, ${k * 3}px) rotate(${(k - 2) * 1.6}deg)` }}>
-              <CardBack />
+            <div key={k} className="deck-layer" style={{ transform: `translate3d(${k * 2.5}px, ${k * 3}px, 0) rotate(${(k - 2) * 1.6}deg)` }}>
+              <div className="deck-edge" />
             </div>
           ))}
-          <motion.div className="deck-top" whileTap={{ scale: 0.96, y: 4 }} whileHover={{ y: -6 }}>
+          <motion.div className="deck-top" whileTap={{ scale: 0.96, y: 4 }} transition={{ duration: 0.12 }}>
             <CardBack />
           </motion.div>
         </button>

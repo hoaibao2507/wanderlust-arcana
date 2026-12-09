@@ -29,8 +29,8 @@ export function Card3D({ card, intensity, flipped, onReveal, onFlipDone }: Props
     const target = flipped ? 180 : 0;
     if (rotateY.get() === target) return;
     const ctl = animate(rotateY, target, {
-      duration: 0.9,
-      ease: [0.65, 0, 0.35, 1],
+      duration: 0.55,
+      ease: [0.4, 0, 0.2, 1],
       onComplete: () => onFlipDone?.(),
     });
     return () => ctl.stop();

@@ -26,7 +26,7 @@ export function EndScreen() {
 
   return (
     <div className="screen end">
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+      <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
         <p className="eyebrow">✦ Tàn cuộc ✦</p>
         <h2 className="h2 center">Bảng Vinh Danh</h2>
         <p className="muted center small">
@@ -43,7 +43,7 @@ export function EndScreen() {
               className="honor"
               initial={{ opacity: 0, rotateY: -90 }}
               animate={{ opacity: 1, rotateY: 0 }}
-              transition={{ delay: 0.3 + i * 0.15, duration: 0.6 }}
+              transition={{ delay: 0.12 + i * 0.08, duration: 0.4 }}
             >
               <span className="honor-en">{t.tag}</span>
               <strong className="honor-title">{t.title}</strong>

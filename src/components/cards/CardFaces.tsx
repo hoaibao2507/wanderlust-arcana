@@ -1,4 +1,4 @@
-﻿import { memo } from 'react';
+import { memo } from 'react';
 import { CARD_NUMERAL, CATEGORY_INFO } from '../../data/cards';
 import { parseCardText } from '../../game/text';
 import type { CardDef, Intensity } from '../../game/types';
@@ -16,16 +16,16 @@ export function RichText({ text, intensity }: { text: string; intensity: Intensi
   );
 }
 
-export const CardBack = memo(function CardBack() {
+export const CardBack = memo(function CardBack({ showFoil = true }: { showFoil?: boolean }) {
   return (
     <div className="card-face card-back">
       <CardBackArt />
-      <div className="foil" />
+      {showFoil && <div className="foil" />}
     </div>
   );
 });
 
-export const CardFront = memo(function CardFront({ card, intensity }: { card: CardDef; intensity: Intensity }) {
+export const CardFront = memo(function CardFront({ card, intensity, showFoil = true }: { card: CardDef; intensity: Intensity; showFoil?: boolean }) {
   const info = CATEGORY_INFO[card.category];
   const accent = info.color;
   const len = card.text.length;
@@ -60,7 +60,7 @@ export const CardFront = memo(function CardFront({ card, intensity }: { card: Ca
         <span>{info.label}</span>
         <span className="dot">✦</span>
       </footer>
-      <div className="foil foil-front" />
+      {showFoil && <div className="foil foil-front" />}
     </div>
   );
 });

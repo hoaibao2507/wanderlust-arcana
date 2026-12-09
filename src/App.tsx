@@ -1,11 +1,10 @@
-﻿import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { useEffect } from 'react';
 import { setSoundEnabled } from './audio/sfx';
 import { GlobalDefs } from './components/art/GlobalDefs';
 import { Starfield } from './components/Starfield';
 import { Toasts } from './components/ui/Toasts';
 import { useGame } from './game/store';
-import { useDeviceTilt } from './hooks/useDeviceTilt';
 import { EndScreen } from './screens/EndScreen';
 import { Gallery } from './screens/Gallery';
 import { Game } from './screens/game/Game';
@@ -17,7 +16,6 @@ export default function App() {
   const sound = useGame((s) => s.sound);
   const hasPlayers = useGame((s) => s.players.length >= 2);
 
-  useDeviceTilt();
   useEffect(() => setSoundEnabled(sound), [sound]);
 
   // Re-opening the app always lands on the title screen, which offers to resume a saved game.
@@ -29,7 +27,7 @@ export default function App() {
   const view = phase === 'game' && !hasPlayers ? 'landing' : phase;
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <GlobalDefs />
       <Starfield />
       <div className="vignette" />
@@ -40,7 +38,7 @@ export default function App() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.35 }}
+          transition={{ duration: 0.18 }}
         >
           {view === 'landing' && <Landing />}
           {view === 'setup' && <Setup />}
@@ -50,6 +48,6 @@ export default function App() {
         </motion.main>
       </AnimatePresence>
       <Toasts />
-    </>
+    </MotionConfig>
   );
 }

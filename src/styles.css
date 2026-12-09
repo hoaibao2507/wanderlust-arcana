@@ -17,8 +17,6 @@
   --f-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --dev-x: 0;
-  --dev-y: 0;
   color-scheme: dark;
 }
 
@@ -53,6 +51,8 @@ button {
   color: inherit;
   cursor: pointer;
   touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 button:disabled {
@@ -61,6 +61,8 @@ button:disabled {
 
 input {
   font: inherit;
+  -webkit-user-select: text;
+  user-select: text;
 }
 
 :focus-visible {
@@ -98,6 +100,10 @@ input {
   padding: calc(var(--safe-top) + 12px) 18px calc(var(--safe-bottom) + 16px);
   overflow-y: auto;
   overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 /* ───────── Typography helpers ───────── */
@@ -141,6 +147,7 @@ input {
 
 /* ───────── Buttons ───────── */
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -149,13 +156,12 @@ input {
   padding: 12px 20px;
   border-radius: 999px;
   border: 1px solid rgba(212, 175, 55, 0.45);
-  background: rgba(21, 27, 40, 0.75);
+  background: rgba(21, 27, 40, 0.9);
   color: var(--ink);
   font-weight: 600;
   font-size: 15px;
   letter-spacing: 0.01em;
-  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s;
-  backdrop-filter: blur(6px);
+  transition: transform 0.12s ease, opacity 0.15s;
 }
 
 .btn:active:not(:disabled) {
@@ -183,7 +189,7 @@ input {
 }
 
 .btn-ghost {
-  background: rgba(11, 14, 20, 0.4);
+  background: rgba(11, 14, 20, 0.65);
 }
 
 .btn-small {
@@ -201,17 +207,26 @@ input {
   font-size: 14px;
 }
 
-.btn-glow {
-  animation: glow 2.6s ease-in-out infinite;
+.btn-glow::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  border: 2px solid rgba(243, 229, 171, 0.55);
+  pointer-events: none;
+  animation: glow-pulse 2.6s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
-@keyframes glow {
+@keyframes glow-pulse {
   0%,
   100% {
-    box-shadow: 0 6px 24px -8px rgba(212, 175, 55, 0.7), 0 0 0 0 rgba(243, 229, 171, 0);
+    opacity: 0.15;
+    transform: scale(1);
   }
   50% {
-    box-shadow: 0 6px 30px -4px rgba(212, 175, 55, 0.9), 0 0 0 8px rgba(243, 229, 171, 0.08);
+    opacity: 0.75;
+    transform: scale(1.02, 1.07);
   }
 }
 
@@ -247,9 +262,10 @@ input {
   inset: 0;
   overflow: hidden;
   border-radius: 5cqw;
-  box-shadow: 0 2cqw 6cqw rgba(0, 0, 0, 0.55), 0 0 0 0.35cqw rgba(212, 175, 55, 0.35);
-  --sx: var(--px, var(--dev-x, 0));
-  --sy: var(--py, var(--dev-y, 0));
+  box-shadow: 0 1.6cqw 4.5cqw rgba(0, 0, 0, 0.5), 0 0 0 0.35cqw rgba(212, 175, 55, 0.35);
+  --sx: var(--px, 0);
+  --sy: var(--py, 0);
+  contain: layout style paint;
 }
 
 .card-back {
@@ -262,26 +278,30 @@ input {
   display: block;
 }
 
-/* Holographic gold foil — follows pointer or phone tilt */
+/* Holographic gold foil — follows pointer or phone tilt using GPU transform */
 .foil {
   position: absolute;
-  inset: 0;
+  inset: -14%;
   pointer-events: none;
   background:
-    radial-gradient(60% 45% at calc(50% + var(--sx) * 45%) calc(40% + var(--sy) * 45%), rgba(255, 244, 205, 0.35), transparent 70%),
+    radial-gradient(55% 42% at 50% 42%, rgba(255, 244, 205, 0.34), transparent 70%),
     linear-gradient(
       115deg,
-      transparent 25%,
-      rgba(255, 236, 170, 0.35) 40%,
-      rgba(150, 220, 255, 0.22) 48%,
-      rgba(255, 170, 235, 0.2) 56%,
+      transparent 28%,
+      rgba(255, 236, 170, 0.32) 42%,
+      rgba(150, 220, 255, 0.2) 50%,
+      rgba(255, 170, 235, 0.18) 58%,
       transparent 72%
     );
-  background-size: 100% 100%, 260% 260%;
-  background-position: 0 0, calc(50% + var(--sx) * 55%) calc(50% + var(--sy) * 55%);
   mix-blend-mode: color-dodge;
   opacity: 0.55;
-  transition: background-position 0.12s linear;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .foil {
+    transform: translate3d(calc(var(--sx) * 12%), calc(var(--sy) * 12%), 0);
+    will-change: transform;
+  }
 }
 
 .foil-front {
@@ -293,18 +313,19 @@ input {
 .landing-card .foil::after {
   content: '';
   position: absolute;
-  inset: -50%;
-  background: linear-gradient(105deg, transparent 42%, rgba(255, 242, 200, 0.45) 50%, transparent 58%);
+  inset: -40%;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 242, 200, 0.42) 50%, transparent 58%);
   animation: sweep 4.5s ease-in-out infinite;
+  will-change: transform;
 }
 
 @keyframes sweep {
   0% {
-    transform: translateX(-60%);
+    transform: translate3d(-60%, 0, 0);
   }
   55%,
   100% {
-    transform: translateX(60%);
+    transform: translate3d(60%, 0, 0);
   }
 }
 
@@ -395,9 +416,8 @@ input {
   margin: -5.5cqw 2.5cqw 0;
   padding: 1.6cqw 9cqw 1.4cqw;
   text-align: center;
-  background: linear-gradient(180deg, #f6ebbd 0%, #d4af37 55%, #a88620 100%);
+  background: linear-gradient(180deg, #f6ebbd 0%, #d4af37 58%, #967518 100%);
   clip-path: polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%, 5% 50%);
-  filter: drop-shadow(0 1cqw 1.5cqw rgba(0, 0, 0, 0.5));
 }
 
 .cf-title {
@@ -491,16 +511,24 @@ input {
 .card3d {
   position: relative;
   width: 100%;
+  perspective: 1100px;
   transform-style: preserve-3d;
-  transform: perspective(1100px) rotateX(calc(var(--py, var(--dev-y, 0)) * -7deg)) rotateY(calc(var(--px, var(--dev-x, 0)) * 9deg));
-  transition: transform 0.18s ease-out;
-  touch-action: none;
+  touch-action: pan-y;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card3d {
+    perspective: none;
+    transform: perspective(1100px) rotateX(calc(var(--py, 0) * -7deg)) rotateY(calc(var(--px, 0) * 9deg));
+    will-change: transform;
+  }
 }
 
 .card3d-inner {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .card3d-face {
@@ -510,8 +538,12 @@ input {
   -webkit-backface-visibility: hidden;
 }
 
+.card3d-face.is-back {
+  transform: translateZ(0);
+}
+
 .card3d-face.is-front {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(1px);
 }
 
 /* ── Starlight burst ── */
@@ -531,7 +563,7 @@ input {
   left: 0;
   top: 0;
   border-radius: 50%;
-  box-shadow: 0 0 8px currentColor;
+  will-change: transform, opacity;
 }
 
 .burst-star {
@@ -571,8 +603,7 @@ input {
   position: absolute;
   inset: -40%;
   z-index: -1;
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.25), transparent 60%);
-  filter: blur(10px);
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.22), transparent 62%);
 }
 
 .logo {
@@ -638,9 +669,8 @@ input {
 .panel {
   padding: 16px;
   border-radius: 20px;
-  background: linear-gradient(180deg, rgba(28, 36, 54, 0.72), rgba(21, 27, 40, 0.72));
+  background: linear-gradient(180deg, rgba(28, 36, 54, 0.92), rgba(18, 24, 37, 0.94));
   border: 1px solid rgba(212, 175, 55, 0.18);
-  backdrop-filter: blur(8px);
 }
 
 .panel-title {
@@ -744,7 +774,7 @@ input {
   border-radius: 16px;
   border: 1px solid rgba(212, 175, 55, 0.18);
   background: rgba(11, 14, 20, 0.45);
-  transition: all 0.2s;
+  transition: border-color 0.15s, background 0.15s;
 }
 
 .vibe.on {
@@ -858,6 +888,7 @@ input {
   margin: 0 -18px;
   padding-inline: 18px;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
   mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent);
 }
 
@@ -878,7 +909,7 @@ input {
   font-size: 13px;
   white-space: nowrap;
   color: var(--silver);
-  transition: all 0.25s;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
 }
 
 .pchip.active {
@@ -1116,8 +1147,13 @@ input {
   inset: 0;
 }
 
-.deck-layer .card-face {
-  filter: brightness(0.7);
+.deck-edge {
+  width: 100%;
+  height: 100%;
+  border-radius: 5cqw;
+  background: #101624;
+  border: 0.45cqw solid rgba(212, 175, 55, 0.28);
+  box-shadow: 0 1cqw 3cqw rgba(0, 0, 0, 0.45);
 }
 
 .deck:disabled .deck-top {
@@ -1156,10 +1192,8 @@ input {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(60% 45% at 50% 38%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%),
-    rgba(5, 7, 12, 0.82);
-  backdrop-filter: blur(7px);
-  -webkit-backdrop-filter: blur(7px);
+    radial-gradient(60% 45% at 50% 38%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 70%),
+    rgba(5, 7, 12, 0.9);
 }
 
 .reveal-stage {
@@ -1174,6 +1208,8 @@ input {
   gap: 14px;
   padding: calc(var(--safe-top) + 14px) 18px calc(var(--safe-bottom) + 14px);
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
 }
 
 .reveal-slot {
@@ -1322,7 +1358,7 @@ input {
   font-size: 13px;
   border: 1px solid rgba(212, 175, 55, 0.2);
   color: var(--silver);
-  transition: all 0.08s;
+  transition: transform 0.08s, background-color 0.08s, color 0.08s, border-color 0.08s;
 }
 
 .roulette-name.hit {
@@ -1358,8 +1394,7 @@ input {
 .sheet-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(3, 5, 9, 0.6);
-  backdrop-filter: blur(3px);
+  background: rgba(3, 5, 9, 0.74);
 }
 
 .sheet {
@@ -1376,8 +1411,9 @@ input {
   background: linear-gradient(180deg, #1c2436 0%, #121829 100%);
   border: 1px solid rgba(212, 175, 55, 0.3);
   border-bottom: 0;
-  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.55);
   padding-bottom: var(--safe-bottom);
+  will-change: transform;
 }
 
 .sheet-grip {
@@ -1404,6 +1440,8 @@ input {
 
 .sheet-body {
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
   padding: 4px 20px 22px;
   display: flex;
   flex-direction: column;
@@ -1718,4 +1756,5 @@ input {
   aspect-ratio: 5 / 7;
   content-visibility: auto;
   contain-intrinsic-size: auto 230px;
+  contain: layout style paint;
 }

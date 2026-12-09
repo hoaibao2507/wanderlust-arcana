@@ -1,4 +1,4 @@
-﻿import { AnimatePresence, motion, useAnimate } from 'framer-motion';
+import { AnimatePresence, motion, useAnimate } from 'framer-motion';
 import { useLayoutEffect, useState } from 'react';
 import { sfx, vibrate } from '../../audio/sfx';
 import { Card3D } from '../../components/cards/Card3D';
@@ -53,8 +53,8 @@ export function Reveal({ drawn, fromRect, getInventoryRect, onOpenInventory }: P
     vibrate(15);
     animate(
       scope.current,
-      { x: [dx, dx * 0.35 + 70, 0], y: [dy, dy * 0.4, 0], scale: [s, 0.92, 1], rotate: [0, 9, 0] },
-      { duration: 0.75, ease: [0.22, 1, 0.36, 1], times: [0, 0.55, 1] },
+      { x: [dx, dx * 0.35 + 56, 0], y: [dy, dy * 0.4, 0], scale: [s, 0.94, 1], rotate: [0, 8, 0] },
+      { duration: 0.45, ease: [0.22, 1, 0.36, 1], times: [0, 0.55, 1] },
     ).then(() => setFlipped(true));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -84,11 +84,11 @@ export function Reveal({ drawn, fromRect, getInventoryRect, onOpenInventory }: P
       const slot = el.getBoundingClientRect();
       const t = inv ? center(inv) : { x: window.innerWidth / 2, y: 60 };
       const b = center(slot);
-      await animate(el, { x: t.x - b.x, y: t.y - b.y, scale: 0.1, rotate: 25, opacity: 0.3 }, { duration: 0.6, ease: [0.65, 0, 0.35, 1] });
+      await animate(el, { x: t.x - b.x, y: t.y - b.y, scale: 0.1, rotate: 25, opacity: 0.3 }, { duration: 0.4, ease: [0.65, 0, 0.35, 1] });
       sfx.equip();
       toast(`${me.name} nhận “${card.name}” vào túi đồ!`, 'emerald');
     } else {
-      await animate(el, { x: window.innerWidth * 0.7, y: -80, rotate: 28, opacity: 0 }, { duration: 0.45, ease: [0.55, 0, 1, 0.45] });
+      await animate(el, { x: window.innerWidth * 0.7, y: -80, rotate: 24, opacity: 0 }, { duration: 0.3, ease: [0.55, 0, 1, 0.45] });
     }
     resolve(outcome);
   };
@@ -97,7 +97,7 @@ export function Reveal({ drawn, fromRect, getInventoryRect, onOpenInventory }: P
   const others = players.filter((p) => p.id !== me.id);
 
   return (
-    <motion.div className="reveal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.25 } }}>
+    <motion.div className="reveal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.18 } }} transition={{ duration: 0.2 }}>
       <div className="reveal-backdrop" style={{ ['--accent' as string]: info.color }} />
       <div className="reveal-stage">
         <div className="reveal-slot">
@@ -111,10 +111,10 @@ export function Reveal({ drawn, fromRect, getInventoryRect, onOpenInventory }: P
           {showActions && !leaving && (
             <motion.div
               className="reveal-actions"
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 12 }}
-              transition={{ duration: 0.35 }}
+              exit={{ opacity: 0, y: 10 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="reveal-for">
                 Lá bài của <strong>{me.name}</strong> · <span style={{ color: info.color }}>{info.label}</span>

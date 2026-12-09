@@ -1,4 +1,4 @@
-﻿import { useId, useMemo } from 'react';
+import { memo, useId, useMemo } from 'react';
 import type { Motif, Scene } from '../../game/types';
 import { MOTIFS } from './motifs';
 
@@ -23,7 +23,7 @@ const SKY: Record<Scene, [string, string]> = {
   clouds: ['#0b1020', '#283a5c'],
 };
 
-function SceneLayer({ scene, seed }: { scene: Scene; seed: string }) {
+const SceneLayer = memo(function SceneLayer({ scene, seed }: { scene: Scene; seed: string }) {
   const r = rng(seed);
   const dark = '#05070c';
   switch (scene) {
@@ -97,13 +97,13 @@ function SceneLayer({ scene, seed }: { scene: Scene; seed: string }) {
         </g>
       );
   }
-}
+});
 
-export function Illustration({ motif, scene, accent, seed }: { motif: Motif; scene: Scene; accent: string; seed: string }) {
+export const Illustration = memo(function Illustration({ motif, scene, accent, seed }: { motif: Motif; scene: Scene; accent: string; seed: string }) {
   const uid = useId().replace(/:/g, '');
   const stars = useMemo(() => {
     const r = rng(seed + scene);
-    return Array.from({ length: 34 }, () => ({ x: r() * 140, y: r() * 80, s: r() * 0.8 + 0.25, o: r() * 0.6 + 0.3 }));
+    return Array.from({ length: 24 }, () => ({ x: r() * 140, y: r() * 80, s: r() * 0.8 + 0.25, o: r() * 0.6 + 0.3 }));
   }, [seed, scene]);
   const [top, bottom] = SKY[scene];
   const gold = `url(#${uid}-gold)`;
@@ -116,8 +116,8 @@ export function Illustration({ motif, scene, accent, seed }: { motif: Motif; sce
           <stop offset="1" stopColor={bottom} />
         </linearGradient>
         <radialGradient id={`${uid}-halo`} cx="50%" cy="50%" r="50%">
-          <stop offset="0" stopColor={accent} stopOpacity=".55" />
-          <stop offset=".6" stopColor={accent} stopOpacity=".12" />
+          <stop offset="0" stopColor={accent} stopOpacity=".62" />
+          <stop offset=".55" stopColor={accent} stopOpacity=".16" />
           <stop offset="1" stopColor={accent} stopOpacity="0" />
         </radialGradient>
         <linearGradient id={`${uid}-gold`} x1="0" y1="0" x2="1" y2="1">
@@ -125,20 +125,6 @@ export function Illustration({ motif, scene, accent, seed }: { motif: Motif; sce
           <stop offset=".45" stopColor="#D4AF37" />
           <stop offset="1" stopColor="#A47E1B" />
         </linearGradient>
-        <filter id={`${uid}-grain`} x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" stitchTiles="stitch" />
-          <feColorMatrix type="saturate" values="0" />
-          <feComponentTransfer>
-            <feFuncA type="linear" slope=".22" />
-          </feComponentTransfer>
-        </filter>
-        <filter id={`${uid}-glow`}>
-          <feGaussianBlur stdDeviation="1.4" result="b" />
-          <feMerge>
-            <feMergeNode in="b" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
       </defs>
 
       <rect width="140" height="100" fill={`url(#${uid}-sky)`} />
@@ -150,7 +136,7 @@ export function Illustration({ motif, scene, accent, seed }: { motif: Motif; sce
       <g transform="translate(0 -30) scale(1.4 1)">
         <SceneLayer scene={scene} seed={seed} />
       </g>
-      <circle cx="70" cy="50" r="40" fill={`url(#${uid}-halo)`} />
+      <circle cx="70" cy="50" r="42" fill={`url(#${uid}-halo)`} />
       <circle cx="70" cy="50" r="33" fill="none" stroke="#D4AF37" strokeOpacity=".25" strokeWidth=".5" strokeDasharray="1 2.5" />
 
       <g
@@ -160,12 +146,9 @@ export function Illustration({ motif, scene, accent, seed }: { motif: Motif; sce
         strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        filter={`url(#${uid}-glow)`}
       >
         {MOTIFS[motif]({ g: gold, a: accent })}
       </g>
-
-      <rect width="140" height="100" filter={`url(#${uid}-grain)`} style={{ mixBlendMode: 'overlay' }} />
     </svg>
   );
-}
+});
